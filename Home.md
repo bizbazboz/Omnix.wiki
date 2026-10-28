@@ -1,0 +1,24 @@
+# Omnix
+
+Omnix is a self-hosted workspace for mail, calendars and health. Connect Zoho Mail
+or a TLS IMAP/SMTP account, aggregate iCal subscriptions and explore Google Health
+data. Sign in through Pocket ID and manage connections in Settings → Integrations.
+
+## Start here
+
+1. [Install Omnix](Installation)
+2. [Connect Pocket ID](Pocket-ID)
+3. [Connect mail accounts](Mail-accounts)
+4. [Review settings and permissions](Settings)
+5. [Subscribe to calendars](Calendar)
+6. [Connect Google Health](Health)
+
+## Operate and maintain
+
+- [Backups, upgrades and recovery](Operations)
+- [Tests, CI and GHCR publishing](Development-and-CI)
+- [Troubleshooting](Troubleshooting)
+
+Infrastructure credentials and encryption keys are generated into persistent
+host folders under `./data`. Application registration, credentials and preferences
+belong in the app.

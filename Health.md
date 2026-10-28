@@ -1,0 +1,106 @@
+Open **Health** from the application list. Omnix reads the Google Health API v4,
+the cloud API for Google Health/Fitbit/Pixel data. This integration does not read
+an Android phone's private Health Connect store directly and does not use the
+retiring Google Fit API.
+
+The Health page contains readings and history. Connection credentials, category
+permissions and disconnection are managed only in **Settings → Integrations → Google Health**.
+The homepage shows today's steps, sleep, resting heart rate and zone minutes with a
+seven-day steps chart. Missing readings remain a dash and stale readings are labelled.
+The detailed chart supports 7/28 days, a numerical scale and keyboard-selectable days.
+
+## Google setup
+
+1. In Google Cloud, enable **Google Health API** for a project you control.
+2. Create a **Web application** OAuth client. Register the callback URL shown under
+   **Settings → Integrations → Google Health → Google app setup**, using your public HTTPS tunnel origin.
+3. Configure the consent screen and add your Google account as a test user while
+   the project is in testing. Add the scopes listed below to its allowed data access.
+4. Save the client ID and secret in Omnix's Google app setup form as an administrator.
+   They are encrypted in the database; no environment variables are required.
+5. Open the Google Health mobile app and link its profile to your Google account.
+6. In Settings → Integrations → Google Health, choose the categories to share, select **Connect Google Health**, and
+   complete Google's consent screen.
+
+Google documents the Cloud/test-user steps and access requirements in its
+[setup guide](https://developers.google.com/health/setup). Restricted scopes can
+require Google verification for wider use; personal/testing exceptions depend on
+Google's current rules. Google testing-mode refresh tokens expire after seven days,
+so a testing connection can require renewed consent.
+
+The callback path is `/api/v1/health/google/callback`. The URL shown by Omnix uses
+the existing saved public origin. Register that exact URL in Google Cloud.
+Pocket ID continues to provide Omnix sign-in; Google consent connects health data.
+
+## Read-only categories
+
+| Category | Google scope suffix | Statistics |
+| --- | --- | --- |
+| Activity | `googlehealth.activity_and_fitness.readonly` | Steps, distance, total/active energy, zone minutes, floors, elevation, VO₂ max and workouts |
+| Sleep | `googlehealth.sleep.readonly` | Sleep duration, sleep period, awake time and available deep/light/REM/restless stage summaries |
+| Measurements | `googlehealth.health_metrics_and_measurements.readonly` | Resting/average/minimum/maximum heart rate, HRV, oxygen, breathing, night skin temperature, weight, body fat and glucose |
+| Nutrition · optional | `googlehealth.nutrition.readonly` | Food energy, protein, carbohydrates, fat, fibre, sugar, sodium and logged water |
+
+Each scope starts with `https://www.googleapis.com/auth/`. No Google write scope
+is requested. Users can decline a category without blocking the others. Renew
+consent in Settings → Integrations → Google Health to change the shared categories.
+
+## Statistics and history
+
+Health has seven views: **Overview**, **Activity**, **Sleep**, **Vitals**, **Body**,
+**Nutrition** and **Workouts**. Use the Health sidebar or the page tabs to navigate.
+The collector supports 36 daily metrics. Availability depends on the device, logs,
+Google account and permissions; unrecorded values remain missing.
+
+Sleep includes available stage-duration summaries, grouped by wake-up day and
+including naps. Classic-only sessions may have total duration without deep/light/REM.
+Workouts includes recorded sessions with active duration, distance, energy, average
+heart rate and steps where supplied. Session notes and GPS data are not requested.
+
+Nutrition is **off by default**. Add `googlehealth.nutrition.readonly` to the Google
+Cloud consent configuration, then select Nutrition in Settings → Integrations →
+Google Health and choose **Update permissions**. Existing connections keep working
+without this permission. No new environment variables are needed.
+
+Each metric page displays daily cards and interactive 7/28-day history. Expand **Daily readings** for the individual values. Select a metric,
+then a day/bar or the previous/next day controls. Missing data appears as a dash;
+a recorded zero remains zero. A category without permission says **Not shared**.
+Failed refreshes retain saved points and mark them stale. Dates and units follow
+the API's recorded civil days; distance is converted from millimetres to kilometres
+and weight from grams to kilograms. Water is converted from millilitres to litres; sodium from grams to milligrams. Body composition and glucose rollups are daily averages. Sleep uses Google's asleep summary, not time
+in bed. Active zone minutes are already earned/weighted values and are not doubled
+again by Omnix. Device support and supplied records determine which cards have data.
+
+The worker refreshes a 28-day cache every 30 minutes. Related metrics share bounded API reads within a sync, which has a 180-second request budget. Manual refresh is limited to
+once a minute. A successful OAuth connection queues its first read immediately.
+API pagination is bounded, and daily aggregations use at most fourteen days per
+request. Provider errors never become fabricated readings.
+
+## Privacy, storage and removal
+
+Each user's connection and statistics are stored separately in encrypted database
+columns. Administrators can configure the shared Google app registration but
+cannot use these endpoints to view another user's readings. Secrets, health values
+and provider error bodies are not included in operational job logs.
+
+Disconnect deletes the local connection and cache and attempts to revoke the
+Google token. If revocation cannot be confirmed, remove Omnix from the connected
+apps in your Google Account. Original device readings remain in Google Health.
+Late callbacks and in-flight syncs cannot restore disconnected data. Backups can
+still contain encrypted historical data; apply your normal backup retention policy.
+
+## Troubleshooting
+
+- **Unconfigured:** an administrator must save the Google web client registration.
+- **Client ID or secret rejected:** use the matching credentials from the same Google **Web application** OAuth client. Omnix trims accidental whitespace when saving pasted credentials. Save again and start a fresh connection.
+- **Authorization code rejected:** return to Settings → Integrations → Google Health and start a new connection; callback codes expire and are single use. Reloading the callback cannot retry the exchange.
+- **Offline access missing:** remove Omnix from your Google account connections, then connect again and approve access.
+- **Redirect mismatch:** use the exact HTTPS callback shown in Omnix.
+- **Google access denied:** check API enablement, test-user membership, allowed
+  scopes and the Google Health profile link in the mobile app.
+- **Not shared:** renew consent and enable that category if desired.
+- **No reading:** check whether the device/app has synced that metric to Google.
+- **Reconnect:** Google access expired or was revoked; consent must be renewed.
+
+Production never includes sample patient readings. Tests and browser previews use
+synthetic fixtures isolated from the deployed database.
