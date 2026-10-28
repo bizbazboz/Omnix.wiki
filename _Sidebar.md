@@ -4,6 +4,8 @@
 - [Mail accounts](Mail-accounts)
 - [Calendar](Calendar)
 - [Health](Health)
+- [Notes & Projects](Notes-and-Projects)
+- [Notebooks](Notebooks)
 - [Settings](Settings)
 - [Operations](Operations)
 - [Development and CI](Development-and-CI)

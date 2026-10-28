@@ -1,4 +1,4 @@
-`/settings` and `/app/settings` open General settings. The gear beside the user
+`/settings` opens General settings. The gear beside the user
 profile in the sidebar opens Settings.
 
 | Section | Available to | Purpose |
