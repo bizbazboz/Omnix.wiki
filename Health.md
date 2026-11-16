@@ -5,8 +5,7 @@ retiring Google Fit API.
 
 The Health page contains readings and history. Connection credentials, category
 permissions and disconnection are managed only in **Settings → Integrations → Google Health**.
-The homepage shows today's steps, sleep, resting heart rate and zone minutes with a
-seven-day steps chart. Missing readings remain a dash and stale readings are labelled.
+The homepage shows today's steps as a compact summary; hide or restore it with Customize. Detailed readings and trends live under Health. Missing readings remain a dash and stale readings are labelled.
 The detailed chart supports 7/28 days, a numerical scale and keyboard-selectable days.
 
 ## Google setup
@@ -104,3 +103,9 @@ still contain encrypted historical data; apply your normal backup retention poli
 
 Production never includes sample patient readings. Tests and browser previews use
 synthetic fixtures isolated from the deployed database.
+
+## Walking routes
+
+Open **Health → Walking**. Choose a start location using search and set a target distance or speed/time goal. The browser downloads OpenStreetMap pedestrian network data and computes loop candidates locally. It favours disjoint return paths and avoids repeated edges where the network permits. The map, route calculation and GPX export run in the browser; routes are not stored in the Omnix backend. Internet access is required for map/network data. Sparse networks can require retracing or produce no suitable loop. Inspect routes before following them; map access information can be incomplete.
+
+Android Health Connect companion sync is a separate planned ticket (OMN-53); it has not replaced the Google integration in this version.

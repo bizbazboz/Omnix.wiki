@@ -5,8 +5,11 @@ profile in the sidebar opens Settings.
 | --- | --- | --- |
 | General | All users | Display name, device-default IANA timezone, clock format |
 | General: workspace / mail access | Administrators | Workspace name and exact private mail host exceptions |
-| Integrations | All users | Personal mail connections, iCal subscriptions and Google Health consent |
-| Integrations: app registration | Administrators | Zoho and Google OAuth client credentials and secret rotation |
+| Integrations | All users | Personal mail connections, iCal subscriptions, Google Health, Daily and Govee |
+| Integrations: app registration | Administrators | Zoho/Google OAuth registration and server-managed Firebase configuration |
+| Notifications | All users | Inbox preferences, Android device opt-in and Send test |
+| Companion app | All users; link fingerprints are admin-only | QR pairing, download links and public Android association |
+| API access | All users | Create/revoke private account-scoped API tokens and MCP access |
 | Sessions | All users | View session count and sign out other sessions |
 | Authentication | Administrators | Pocket ID registration and admission policy |
 | Pipelines | Administrators | Sync scheduling, execution history and manual dispatch |
@@ -31,3 +34,5 @@ credentials are encrypted using the infrastructure key in the host `data/app` di
 The database connection and encryption key must exist before the application can
 serve Settings, so they remain infrastructure configuration rather than editable
 browser fields.
+
+Homepage visibility is configured with **Customize** on `/` and saved per account. See [Homepage](Homepage). [Firebase](Notifications-and-Firebase) configuration is server-managed; do not add Firebase variables to the companion build.

@@ -57,3 +57,11 @@ Secure session cookies require the public HTTPS tunnel. Loopback HTTP is permitt
 for local inspection; it is not a substitute for public HTTPS configuration.
 
 [Official Pocket ID client guide](https://pocket-id.org/docs/setup/connect-an-app)
+
+## HTTPS tunnel and session troubleshooting (OMN-8)
+
+Configure the saved public origin as the **external HTTPS URL**, even when the tunnel forwards internally to plain HTTP. Open that public URL for setup and login. Register exactly `https://YOUR-HOST/api/v1/auth/callback` in Pocket ID and use the matching issuer/client. HTTP localhost sign-in cannot store the production Secure cookie correctly; forcing the browser onto the saved HTTPS origin fixes that deployment mismatch without weakening cookie or CSRF protections. Omnix does not need a local reverse proxy or TLS container when your tunnel already provides HTTPS.
+
+For hostname changes use the operator `set-origin` procedure above, update provider callback registrations and sign in again. Do not trust arbitrary forwarded headers. If per-client rate limiting sits behind a tunnel, set `TRUSTED_PROXY_CIDRS` only to the actual tunnel peer ranges and use the supported canonical client-IP header; do not trust the entire internet or an arbitrary X-Forwarded-For chain.
+
+Sessions have a seven-day sliding inactivity limit and a fixed 30-day maximum sign-in lifetime, rather than expiring every 30 minutes. Sessions may end earlier after revocation, admission-policy changes, sign-out or Redis state loss. Companion sign-in uses the same client and server callback through the system browser; API tokens cannot approve a device. See [Companion](Companion).

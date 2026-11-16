@@ -66,3 +66,13 @@ package. Never paste credentials into an issue or wiki page.
 Include the relevant version/commit, failing step and a redacted error. Exclude
 pairing codes, OAuth secrets/tokens, cookies, backups, email bodies and private
 account information. Use sample addresses such as `person@example.invalid`.
+
+## Notifications or companion links
+
+Use [Firebase setup and Send test](Notifications-and-Firebase) to separate device delivery problems from provider sync. Confirm the uploaded Android configuration matches the installed package and sending project. A successful queue response does not prove device receipt.
+
+For verified website links, check `/.well-known/assetlinks.json`, the production package/signing certificate and Android Open by default settings. Preview APKs intentionally do not claim the production website. See [Companion](Companion) for device verification commands.
+
+## Missing completed issues
+
+Done issues move automatically into the project's **Archive**. Their comments and direct links remain. Open one and change its status to bring it back. API consumers must opt into history with `include_archived=true`. This differs from deleting an issue, which is permanent.

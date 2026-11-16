@@ -13,7 +13,7 @@ Month view shows a Monday-first calendar with previous/next month and Today
 controls. Select a day to see all its events, or select an event for its details.
 Multi-day and all-day events appear on every applicable day. Month navigation
 covers the previous and next eleven months within the subscription cache window.
-Use the Month/Agenda controls or the Calendar sidebar to switch views. Calendar
+Use the Month/Agenda view controls to switch views; the sidebar changes application pages. Calendar
 pages scroll within the main workspace, including long agendas. The calendars
 toggle hides or restores calendar visibility filters and remembers that layout choice.
 

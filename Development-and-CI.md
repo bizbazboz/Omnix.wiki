@@ -52,3 +52,11 @@ add a mandatory reviewer when another maintainer is available.
 If GitHub blocks these settings on the current private-repository plan, the policy
 is a target until configured on GitHub, not an enforced control. Check the actual
 repository settings before relying on branch protection.
+
+## Companion builds
+
+The Companion workflow verifies the app and builds native Android and iOS simulator outputs. PR/branch runs upload Actions artifacts. Successful main runs publish a preview GitHub release; `mobile-v*` tags publish production companion releases. Android production requires the protected signing secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` and `ANDROID_CERT_SHA256`. Keep the same private identity for upgrades. Never commit it. `ANDROID_CERT_SHA256` is checked against the resulting APK.
+
+Firebase configuration is **not** a build input: upload the private sender key and public Android configuration through the server's Integrations screen. The generic app initializes Firebase from its authenticated server at runtime. Keep the public Android association fingerprints aligned with production signing; see [Companion](Companion). Preview builds use a separate package and do not claim production web links.
+
+UI verification covers desktop/mobile route layouts and synthetic interactions without writing to a real workspace. Run `npm --prefix web run test:ui`, `npm --prefix app run lint`, `npm --prefix app run check` and `npm --prefix app test` alongside the isolated Docker suite. Physical push and OS domain verification still require a configured device and reachable production host.

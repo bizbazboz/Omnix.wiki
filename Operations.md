@@ -5,7 +5,7 @@ is `./data`, or the directory selected by `OMNIX_DATA_DIR`:
 
 | Host folder | Contents |
 | --- | --- |
-| `app/` | Encryption key and initial pairing code |
+| `app/` | Encryption key and initial administrator setup token |
 | `postgres/` | PostgreSQL data files |
 | `redis/` | Redis persistence files |
 | `secrets/db/` | Database password |
@@ -118,3 +118,9 @@ recent sessions and queue updates after the last valid byte. Assess that loss
 before applying a repaired copy. Keep the original archive and verify Redis/API/
 workers after restart. Never delete the host folder or weaken persistence checks
 as a shortcut.
+
+## Live events and push workers
+
+Keep Redis, API, worker and scheduler running. Event streams deliver account-scoped invalidations after commits; polling is a fallback. Mail and notification delivery use durable records so a broker outage can be recovered. The Notifications screen exposes recent delivery status and Send test. Backups must include the database's encrypted Firebase sending registration with the matching encryption key. Revoke and rotate leaked sender credentials in the provider and upload replacements through Integrations.
+
+Migration `0012` backfills existing Done tickets into the completed issue Archive. Reopening clears the archive marker; no issue content is deleted. Test upgrades against a separate backup restoration before production changes.
