@@ -20,10 +20,11 @@ CI jobs verify:
 - Application contracts against fresh isolated infrastructure.
 - Fresh production startup, migrations and HTTP security boundaries.
 - AMD64 and ARM64 base-image availability and build compatibility.
-- Container vulnerability findings, with a critical-severity publishing gate.
+- Container vulnerability findings, blocking CRITICAL and fixable HIGH issues.
 
-The security workflow retains HIGH/CRITICAL reports. HIGH findings are reported;
-CRITICAL findings fail the gate. A green scan is scoped to its database and scan
+The security workflow retains HIGH/CRITICAL reports. CRITICAL findings and HIGH
+findings with an available fix block publishing; unfixed HIGH findings remain visible
+in the report. The job logs identify each blocking package and fixed version. A green scan is scoped to its database and scan
 time and is not a claim that no vulnerability exists. Inspect the current CI reports for vulnerability counts and affected packages;
 results change as images and scanner databases are updated. Application dependency audits and a container OS scan cover
 different things.
@@ -60,3 +61,7 @@ The Companion workflow verifies the app and builds native Android and iOS simula
 Firebase configuration is **not** a build input: upload the private sender key and public Android configuration through the server's Integrations screen. The generic app initializes Firebase from its authenticated server at runtime. Keep the public Android association fingerprints aligned with production signing; see [Companion](Companion). Preview builds use a separate package and do not claim production web links.
 
 UI verification covers desktop/mobile route layouts and synthetic interactions without writing to a real workspace. Run `npm --prefix web run test:ui`, `npm --prefix app run lint`, `npm --prefix app run check` and `npm --prefix app test` alongside the isolated Docker suite. Physical push and OS domain verification still require a configured device and reachable production host.
+
+## Dependency updates
+
+Dependabot continues to open update PRs on its configured schedules. All dependency PRs require manual review and merging, including patch/minor groups. The Dependabot auto-merge workflow has been disabled and removed, and queued automatic bot merges were cancelled. Normal required checks and branch protection remain in force. Review compatibility and security reports before approving upgrades; automated dependency PR creation does not imply an update is safe to merge.
