@@ -1,6 +1,8 @@
 # Companion app
 
-Download Android APKs from [GitHub Releases](https://github.com/bizbazboz/Omnix/releases). Main builds publish a separate preview app; `mobile-v*` tags produce privately signed production releases. PR/feature builds are Actions artifacts. An iOS simulator ZIP is for Simulator, not physical iPhone installation or iOS push.
+Download **omnix-android.apk** from [GitHub Releases](https://github.com/bizbazboz/Omnix/releases). Main builds publish prereleases using the production package and private signing certificate; `mobile-v*` tags publish versioned releases with that same identity. PR/feature builds are Actions artifacts named **Omnix Preview**, using the separate `.preview` package and no production website filters. An iOS simulator ZIP is for Simulator, not physical iPhone installation or iOS push.
+
+If you previously installed a separate preview APK, install the production APK and pair again. Disable notifications in the preview or uninstall it to avoid duplicate alerts. Old debug-signed installations using the production package must be uninstalled before installing the privately signed release. Keep the protected production signing key unchanged for future in-place upgrades.
 
 ## Pair and sign in
 
@@ -29,5 +31,7 @@ adb shell am start -a android.intent.action.VIEW -c android.intent.category.BROW
 ```
 
 Allow time for verification. Check Android **App info → Open by default** if links still open in the browser. Verified-link behavior requires a real installed APK and reachable website; protocol/unit tests alone do not prove device verification.
+
+Within the Android companion, **Settings → Companion app → Link handling on this device** shows the installed package, Android's verification state for each domain and whether link handling is enabled. Use **Refresh status** after changing Android settings. **Open app settings** opens the OS controls. Preview packages intentionally have no verified production domains; changing server fingerprints cannot add missing manifest filters to a preview APK.
 
 Other self-hosted origins still support QR pairing. To automatically claim another domain, a maintainer must add that domain to the Android manifest configuration, rebuild the APK and serve matching association data there; downloading runtime Firebase settings cannot add manifest domains.

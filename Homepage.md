@@ -2,8 +2,12 @@
 
 Open `/` for the large dot-font clock, date, unread email count, today's steps, upcoming calendar events, weather, train issues and headlines. Secondary account counts and walking-route configuration stay off the homepage.
 
-Select **Customize** to show or hide each of these seven sections. Changes save automatically to your signed-in account and are shared across your browsers and companion. **Reset** restores all seven defaults, including the large clock. Hiding a section does not disconnect its provider or delete its data. You can hide every section and reopen Customize to restore them.
+Select **Customize** to add, hide, resize and reorder components. Drag a component's handle with a mouse or touch, use its up/down buttons, or focus the handle and use the arrow keys, Home or End. Width choices range from narrow to full-width on desktop; mobile stacks components in your chosen order. Changes save automatically to your signed-in account and follow you across browsers and companion devices. Conflicts offer reloading the saved layout or explicitly replacing it.
 
-The clock and calendar use the time format and timezone from **Settings → General**. The timezone defaults to the device's IANA timezone when no preference is selected. Configure the underlying news, weather and transport sources in **Settings → Integrations**, not on the homepage. Their integration-level widget switches also apply to the daily briefing.
+**Add widget** restores a missing built-in component or creates **Custom HTML** or a **Website frame**. Custom components have a title, desktop width and height. HTML runs in an isolated, script-enabled frame without access to the workspace document, cookies, storage or native app commands. Website frames require HTTPS, and the destination must permit embedding. Forms, popups and downloads inside these frames are restricted. Update older companions before using custom frames. Keep external content sources you embed trustworthy.
 
-This version supports section visibility, not free-form drag-and-drop positioning. Mobile uses a single-column briefing while keeping the clock prominent. Home preferences are private to each account.
+Removing a component offers Undo. **Reset layout** restores the seven built-in components while retaining custom components. Hiding a component does not disconnect its provider or delete its data. You can hide every component and reopen Customize to restore them.
+
+The clock and calendar use the time format and timezone from **Settings → General**. The timezone defaults to the device's IANA timezone when no preference is selected. Configure the underlying news, weather and transport sources in **Settings → Integrations**. Homepage component visibility is controlled by Customize. Existing visibility preferences are preserved until you edit the layout.
+
+Home preferences and custom HTML are private to each account and encrypted in the database. The layout uses an ordered responsive grid rather than overlapping, absolute-positioned components.
