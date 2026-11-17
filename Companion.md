@@ -1,5 +1,7 @@
 # Companion app
 
+Production identity for main builds and the on-device diagnostics below are in [PR #61](https://github.com/bizbazboz/Omnix/pull/61), pending merge. Existing main preview APKs do not gain production link filters until replaced with the new production APK.
+
 Download **omnix-android.apk** from [GitHub Releases](https://github.com/bizbazboz/Omnix/releases). Main builds publish prereleases using the production package and private signing certificate; `mobile-v*` tags publish versioned releases with that same identity. PR/feature builds are Actions artifacts named **Omnix Preview**, using the separate `.preview` package and no production website filters. An iOS simulator ZIP is for Simulator, not physical iPhone installation or iOS push.
 
 If you previously installed a separate preview APK, install the production APK and pair again. Disable notifications in the preview or uninstall it to avoid duplicate alerts. Old debug-signed installations using the production package must be uninstalled before installing the privately signed release. Keep the protected production signing key unchanged for future in-place upgrades.

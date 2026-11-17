@@ -1,5 +1,7 @@
 # Homepage
 
+The layout-builder update below is in [PR #61](https://github.com/bizbazboz/Omnix/pull/61), pending merge and deployment. Earlier releases provide section visibility only.
+
 Open `/` for the large dot-font clock, date, unread email count, today's steps, upcoming calendar events, weather, train issues and headlines. Secondary account counts and walking-route configuration stay off the homepage.
 
 Select **Customize** to add, hide, resize and reorder components. Drag a component's handle with a mouse or touch, use its up/down buttons, or focus the handle and use the arrow keys, Home or End. Width choices range from narrow to full-width on desktop; mobile stacks components in your chosen order. Changes save automatically to your signed-in account and follow you across browsers and companion devices. Conflicts offer reloading the saved layout or explicitly replacing it.
