@@ -23,7 +23,7 @@ In **Settings → Notifications → Email rules**, add ordered rules for a mailb
 
 Rules apply to new notification-inbox items and push delivery, including a fresh check before queued pushes send. Muting never prevents mailbox sync, deletes mail or marks it read. Already-created notification history is retained. Deleted/disconnected mailboxes must be replaced in rules before saving edits.
 
-Choose subject/mailbox, sender/subject/mailbox, or full sender/subject/recipient/message previews. **Show previews on the lock screen** remains off by default and must be enabled to show private details in push alerts. Without it, pushes use generic text. Message previews are shortened plain text; HTML scripts and styles are excluded. Firebase setup and the Send test flow remain unchanged.
+Full email detail is the default: sender, subject, mailbox, recipient and a short message preview. You can choose subject/mailbox or sender/subject/mailbox instead. **Show previews on the lock screen** remains off by default and must be enabled to show private details in push alerts. Without it, pushes use generic text. Message previews are shortened plain text; HTML scripts and styles are excluded. News alerts show the headline, a plain-text opening summary, publisher and additional headline count, with a direct link to the article. When a feed has no summary, the publisher remains visible. Test notifications describe the successful connection and open notification settings. Firebase setup remains unchanged.
 
 ## Behavior and privacy
 
@@ -35,7 +35,7 @@ The app restores cached public Firebase options before native startup to support
 
 An account-scoped event stream invalidates visible data after committed changes. Redis distributes events across workers, and polling remains a fallback if streaming is unavailable. This makes committed changes appear promptly; it does not make external providers instantaneous.
 
-Mail polls every 15 seconds by default; administrators can adjust it in Pipelines. The worker's dispatch loop also adds a small delay. An optional signed Zoho webhook can trigger earlier fetching. Calendar and news refresh periodically (around one minute); Google Health refreshes around every 30 minutes. Keep provider/device sync and network latency in mind.
+Mail polls every 15 seconds by default; administrators can adjust it in Pipelines. The worker's dispatch loop also adds a small delay. An optional signed Zoho webhook can trigger earlier fetching. Calendar and news refresh periodically (around one minute); Health Connect checks for changes on foreground return and every five minutes while the companion is open. Keep provider/device sync and network latency in mind.
 
 ## If a test does not arrive
 

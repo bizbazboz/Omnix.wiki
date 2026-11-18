@@ -40,19 +40,9 @@ private link supplies iCalendar data and has not expired. Private-network hosts,
 unsupported ports and oversized feeds are rejected. Failed refreshes retain the
 last successful event cache; see [Calendar](Calendar).
 
-## Google Health
+## Health Connect
 
-Configure the web OAuth client, callback and permissions in Settings → Integrations
-→ Google Health. Match the callback exactly and use credentials from the same
-Google Cloud client. Pasted whitespace is trimmed when saving. Start a fresh
-connection after correcting credentials; callback codes expire and are single-use.
-
-Nutrition needs its separate read-only scope enabled in Google Cloud and explicit
-consent in Omnix. **Not shared**, **No reading** and **Saved · stale** have different
-meanings: missing permissions, absent device/log data and an unsuccessful refresh.
-The worker refreshes the 28-day cache every 30 minutes. Manual refresh is limited
-to once a minute. Check the mobile app/device sync if readings remain empty.
-See [Health](Health) for scopes, seven views and setup troubleshooting.
+Google Health OAuth and cloud sync have been retired. Saved readings are archived during upgrade. Use the Android companion's **Settings → Integrations → Health from your phone** to select categories, grant Android permissions and sync. Check the active phone and last-sync time. See [Health](Health) for upgrade and troubleshooting details.
 
 ## Publishing or package pulls
 

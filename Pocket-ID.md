@@ -46,8 +46,8 @@ Update the allowed callback in Pocket ID, then run the trusted host command:
 docker compose exec api python -m app.operator set-origin https://mail.example.com
 ```
 
-Also update the Zoho and Google Health callback registrations if those integrations
-are configured. Copy their new callback URLs from Settings → Integrations.
+Also update the Zoho callback registration if that integration is configured.
+Copy its new callback URL from Settings → Integrations.
 
 Open the new hostname afterward. The command updates encrypted database settings
 and invalidates pending sign-in flows. It does not change provider credentials or

@@ -5,8 +5,8 @@ profile in the sidebar opens Settings.
 | --- | --- | --- |
 | General | All users | Display name, device-default IANA timezone, clock format |
 | General: workspace / mail access | Administrators | Workspace name and exact private mail host exceptions |
-| Integrations | All users | Personal mail connections, iCal subscriptions, Google Health, Daily and Govee |
-| Integrations: app registration | Administrators | Zoho/Google OAuth registration and server-managed Firebase configuration |
+| Integrations | All users | Personal mail connections, iCal subscriptions, Health Connect, Daily and Govee |
+| Integrations: app registration | Administrators | Zoho OAuth registration and server-managed Firebase configuration |
 | Notifications | All users | Inbox preferences, Android device opt-in and Send test |
 | Companion app | All users; link fingerprints are admin-only | QR pairing, download links and public Android association |
 | API access | All users | Create/revoke private account-scoped API tokens and MCP access |
@@ -16,9 +16,7 @@ profile in the sidebar opens Settings.
 | System & storage | Administrators | Database, schema, queue and recent worker status |
 | Administration | Administrators | Assign administrator roles to existing users |
 
-Mail, Calendar and Health shortcuts open each integration section. Connect, renew
-permissions or disconnect Google Health here; nutrition is optional and starts
-unselected. Add, refresh or remove iCal subscriptions here. Product pages contain
+Mail, Calendar and Health shortcuts open each integration section. Connect Health Connect, choose categories, pause or forget phone sync here. Add, refresh or remove iCal subscriptions here. Product pages contain
 readings, events and everyday controls rather than provider setup forms. See
 [Calendar](Calendar) and [Health](Health) for the complete setup steps.
 

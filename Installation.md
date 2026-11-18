@@ -59,7 +59,7 @@ successful CI run; this guide does not imply that an unpublished image exists.
 1. Open the public HTTPS tunnel URL before configuring identity.
 2. Follow [Pocket ID setup](Pocket-ID). The paired first sign-in creates the admin.
 3. Complete the system and workspace steps.
-4. Configure optional mail, iCal and Google Health connections in Settings → Integrations.
+4. Configure optional mail, iCal and Android Health Connect integrations in Settings → Integrations.
    Follow [mail setup](Mail-accounts), [Calendar](Calendar) and [Health](Health).
 
 React derives callback URLs from the current browser origin. Protected setup saves
