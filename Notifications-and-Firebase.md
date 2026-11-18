@@ -15,6 +15,16 @@ Omnix supports a private in-app notification inbox and Android companion push th
 
 The private sending key stays encrypted in the server database. It is never downloaded by the app. Public client configuration is not a service-account credential. No app `.env`, bundled `google-services.json`, GitHub Firebase variable or per-install app rebuild is required. An existing pre-runtime-configuration companion needs one app update.
 
+## Email rules and richer notifications
+
+Release status: the rule editor is in [PR #65](https://github.com/bizbazboz/Omnix/pull/65), pending merge and server upgrade.
+
+In **Settings → Notifications → Email rules**, add ordered rules for a mailbox, sender, domain and/or subject. The first matching rule chooses **Notify** or **Mute**. Fields in one rule are combined; empty fields match anything. A sender address is an exact, case-insensitive match. `@example.com` matches that exact sender domain, not its subdomains. Subject matching is a case-insensitive substring. Choose **Other emails → Mute** for an allowlist, or Notify for a blocklist. The master New email toggle still takes precedence.
+
+Rules apply to new notification-inbox items and push delivery, including a fresh check before queued pushes send. Muting never prevents mailbox sync, deletes mail or marks it read. Already-created notification history is retained. Deleted/disconnected mailboxes must be replaced in rules before saving edits.
+
+Choose subject/mailbox, sender/subject/mailbox, or full sender/subject/recipient/message previews. **Show previews on the lock screen** remains off by default and must be enabled to show private details in push alerts. Without it, pushes use generic text. Message previews are shortened plain text; HTML scripts and styles are excluded. Firebase setup and the Send test flow remain unchanged.
+
 ## Behavior and privacy
 
 Previews start disabled. Alerts and device registration belong to the authenticated account. Initial mail import does not flood the device with notifications. Taps open the corresponding workspace content in the existing full-screen WebView. Notification delivery is queued per device, retries temporary failures, and retires invalid FCM registrations. The server retains notification history for 30 days.

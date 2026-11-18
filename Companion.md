@@ -1,10 +1,16 @@
 # Companion app
 
-Production identity for main builds and the on-device diagnostics below are in [PR #61](https://github.com/bizbazboz/Omnix/pull/61), pending merge. Existing main preview APKs do not gain production link filters until replaced with the new production APK.
+Production identity for main builds and on-device diagnostics were merged in [PR #61](https://github.com/bizbazboz/Omnix/pull/61). Existing preview APKs need to be replaced with a production APK to gain production link filters.
 
 Download **omnix-android.apk** from [GitHub Releases](https://github.com/bizbazboz/Omnix/releases). Main builds publish prereleases using the production package and private signing certificate; `mobile-v*` tags publish versioned releases with that same identity. PR/feature builds are Actions artifacts named **Omnix Preview**, using the separate `.preview` package and no production website filters. An iOS simulator ZIP is for Simulator, not physical iPhone installation or iOS push.
 
 If you previously installed a separate preview APK, install the production APK and pair again. Disable notifications in the preview or uninstall it to avoid duplicate alerts. Old debug-signed installations using the production package must be uninstalled before installing the privately signed release. Keep the protected production signing key unchanged for future in-place upgrades.
+
+## GPX files and phone health
+
+[PR #65](https://github.com/bizbazboz/Omnix/pull/65), pending merge, requires Android 8+ (API 26) and adds native GPX saving plus read-only Health Connect. Upgrade server and companion together after merge. See [Health](Health) for Android Health Connect setup; it requires Android 9+ and no extra cloud credentials.
+
+**Health → Walking loops → Export GPX** opens Android's Save-as document picker. Choose Downloads or another provider, then Save. Cancelling leaves the route available to export again and does not report a successful save. No broad storage permission is requested. On iOS, the native share sheet offers Save to Files or a compatible route app. Browser exports remain ordinary downloads. Native GPX exports are limited to 2 MB; routes are not uploaded to the server by exporting.
 
 ## Pair and sign in
 

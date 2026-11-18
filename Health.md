@@ -1,10 +1,24 @@
-Open **Health** from the application list. Omnix reads the Google Health API v4,
-the cloud API for Google Health/Fitbit/Pixel data. This integration does not read
-an Android phone's private Health Connect store directly and does not use the
-retiring Google Fit API.
+Open **Health** from the application list. Google Health API v4 remains available for Google Health/Fitbit/Pixel cloud data. Android Health Connect is a separate, read-only phone source; enabling it does not delete or replace your Google connection.
+
+## Android Health Connect
+
+Release status: this section describes [PR #65](https://github.com/bizbazboz/Omnix/pull/65), pending merge. Upgrade both server and companion after it is merged; older APKs cannot read Health Connect.
+
+1. Install the updated companion on Android 9+ and pair with your HTTPS Omnix instance. Android 14+ includes Health Connect; Android 9–13 needs the Health Connect app installed and updated. The companion itself now requires Android 8+ because the stable Health Connect SDK requires API 26.
+2. In the companion, open **Settings → Integrations → Health from your phone**.
+3. Select steps, distance, exercise duration and/or sleep. Select **Connect this phone** and grant only the categories you want in Android's permission screen.
+4. Select **Sync phone now**. Confirm the selected/granted categories and last-sync time, then open Health or the homepage steps component.
+
+No Health cloud key, Firebase configuration, app `.env` or extra OAuth client is required for phone health. Uploads use the current signed-in session and are scoped to that account. Daily readings and change cursors are encrypted in the server database. Only one phone is active per account; connecting another retains existing saved history.
+
+The first sync reads the latest 28 daily buckets. Later syncs check Health Connect changes and replace affected-window totals rather than adding them. Android's aggregation API handles duplicate activity/sleep sources using the phone's source-priority settings. Sync runs on foreground return and every five minutes while the app is open. No background-health permission or continuous background sync is requested. Offline failures keep saved server readings and retry on the next foreground/manual attempt.
+
+Choose the preferred source for overlapping days. Values are never added across phone and Google. Phone readings can fill missing Google days. Daily buckets from different source timezones are kept on their original boundaries rather than converted or combined; Google history stays stored independently. Phone history can remain visible as stale data while sync is paused or permissions are revoked. **Forget phone data** removes only the synced phone history; manage Android permissions separately. Existing Google history is retained.
+
+The initial phone integration exposes only the four selected read categories. Other Health views continue to use any available Google data. Apple Health and physical iOS health syncing are not included. Real-phone acceptance should include permitted versus denied categories, timezone changes, permission revocation, offline recovery and reconnecting a device.
 
 The Health page contains readings and history. Connection credentials, category
-permissions and disconnection are managed only in **Settings → Integrations → Google Health**.
+permissions and disconnection are managed in **Settings → Integrations**, under **Google Health** or **Health from your phone**.
 The homepage shows today's steps as a compact summary; hide or restore it with Customize. Detailed readings and trends live under Health. Missing readings remain a dash and stale readings are labelled.
 The detailed chart supports 7/28 days, a numerical scale and keyboard-selectable days.
 

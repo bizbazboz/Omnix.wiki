@@ -1,6 +1,6 @@
 # Notes & Projects
 
-The seven-day completion delay requires migration `0013` from [PR #61](https://github.com/bizbazboz/Omnix/pull/61), pending merge and deployment. Earlier releases archive immediately.
+The seven-day completion delay requires migration `0013` from [PR #61](https://github.com/bizbazboz/Omnix/pull/61). Upgrade the server image and allow migrations to run. Earlier releases archive immediately.
 
 Open **Notes & Projects** from All Applications. It uses your existing Pocket ID session; no integration or API key is needed. Pages and projects are private to their owner. Sharing and collaborative editing are not included.
 

@@ -1,6 +1,6 @@
 # Homepage
 
-The layout-builder update below is in [PR #61](https://github.com/bizbazboz/Omnix/pull/61), pending merge and deployment. Earlier releases provide section visibility only.
+The layout builder requires a version containing [PR #61](https://github.com/bizbazboz/Omnix/pull/61). Earlier releases provide section visibility only; upgrade the server image to use it.
 
 Open `/` for the large dot-font clock, date, unread email count, today's steps, upcoming calendar events, weather, train issues and headlines. Secondary account counts and walking-route configuration stay off the homepage.
 
