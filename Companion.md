@@ -43,3 +43,14 @@ Allow time for verification. Check Android **App info → Open by default** if l
 Within the Android companion, **Settings → Companion app → Link handling on this device** shows the installed package, Android's verification state for each domain and whether link handling is enabled. Use **Refresh status** after changing Android settings. **Open app settings** opens the OS controls. Preview packages intentionally have no verified production domains; changing server fingerprints cannot add missing manifest filters to a preview APK.
 
 Other self-hosted origins still support QR pairing. To automatically claim another domain, a maintainer must add that domain to the Android manifest configuration, rebuild the APK and serve matching association data there; downloading runtime Firebase settings cannot add manifest domains.
+
+
+## News reader and browser Open app prompt
+
+Release status: PR #65, pending merge and upgrade of both server and companion.
+
+HTTPS headlines from News and the homepage open in an in-app reader with a Nothing-style back/close header, actual publisher domain and a visual `.app` badge. Publisher URLs are unchanged. Back follows article history or returns to Omnix; Close immediately restores the existing workspace. Failed pages offer Retry and Open in browser. Web browsers retain new-tab behavior. The reader has no Omnix bridge or authenticated headers and blocks workspace navigation and unsupported schemes. Publisher restrictions still apply.
+
+Mobile browsers show an optional **Open app** prompt on HTTPS workspace pages. It preserves the current path, query and fragment, offers installation fallback and GitHub Releases download, and remembers dismissal for the browser session. Hidden on desktop and inside the companion. The production companion is targeted; preview APKs use a different scheme and package. Generic custom-scheme handoff supports custom instances, rejects API/OIDC callbacks and cannot silently switch an existing pairing. The receiving app must be paired to that instance or not yet paired.
+
+Android controls verified-link resolution and whether a chooser appears; the prompt provides an explicit website action. Automatic verified association still requires the matching manifest host and website association data. Android API 36 emulator checks cover reader navigation, failed-URL retry, blocked links, absent reader bridge, retained sign-in and query/fragment handoff. Physical release-domain verification and iOS acceptance remain device checks.
